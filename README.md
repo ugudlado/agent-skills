@@ -1,6 +1,6 @@
 # agent-skills
 
-Reusable agent skills (SKILL.md format), promoted one-way from a private repo. Issues welcome.
+Reusable agent skills (SKILL.md format). The development skills are maintained here; `humanizer`, `ideator`, `ux-generator` and `ux-reviewer` are promoted one way from a private repo. Issues welcome. Contributors and agents: see [AGENTS.md](AGENTS.md).
 
 | Skill | Description |
 |---|---|
