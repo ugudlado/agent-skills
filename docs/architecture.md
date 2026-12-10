@@ -4,7 +4,7 @@ How agent-skills is built. Keep it short and current; update it in the PR that c
 
 ## Overview
 
-A Markdown-only repo, with no code, build or runtime. Each skill is a flat folder at the repo root, `<slug>/SKILL.md`: YAML frontmatter (`name`, `description`) followed by instructions. Consumers (agents in other repos, hc-team boxes) fetch skills from the GitHub repo's `main`, typically with `npx skills add ugudlado/agent-skills`.
+A Markdown-only repo, with no code, build or runtime. Each skill is a flat folder at the repo root, `<slug>/SKILL.md`: YAML frontmatter (`name`, `description`) followed by instructions. A skill may also carry `GOALS.md`, the short list its result is checked against (`develop`'s goal check reads it; `developer`, `code-reviewer` and `qa-tester` check themselves against it). Consumers (agents in other repos, hc-team boxes) fetch skills from the GitHub repo's `main`, typically with `npx skills add ugudlado/agent-skills`.
 
 The `develop` skill is the entry point of the development workflow: it names the role skills for each stage (`explorer`, `ux-designer`, `designer`, `design-reviewer`, `developer`, `code-reviewer`, `qa-tester`, `learner`) and says what each hands to the next. The role skills don't restate each other's rules.
 

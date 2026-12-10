@@ -33,6 +33,12 @@ Inputs: a change set (base ref or diff), requirements or acceptance criteria, im
 - The fresh count is authoritative. If it differs from counts in the spec or notes, say so and use the fresh one.
 - A verdict of `pass` requires N/N. Otherwise it is `needs_work`, or `incomplete` if you can't enumerate.
 
+**3. Behaviour claims: probe, don't infer.** When reading the diff makes you suspect the change breaks behaviour, or changes behaviour the requirements did not ask to change (a failing check goes through rule 1 first):
+- Run the same probe (one command or a minimal script with fixed inputs) on base, in a throwaway `git worktree`, and on the change as supplied (the working tree when it is uncommitted). Include one case that must succeed on both: a probe that fails everywhere proves nothing.
+- Record the two revisions (or `uncommitted on <sha>`), the command, the outputs and the exit codes.
+- A failure on the change only is a regression. The same failure on both is pre-existing (rule 1).
+- If you cannot run commands or the probe cannot run, keep the finding, mark it "from source only, not reproduced", and do not call it a regression.
+
 ## Lenses
 Make one pass per lens. A lens with nothing to report says so in one line.
 1. **Requirements.** Verify each acceptance criterion with concrete evidence. Flag scope creep and missing pieces.
@@ -41,7 +47,9 @@ Make one pass per lens. A lens with nothing to report says so in one line.
 4. **Over-engineering.** One line per finding: `<file>:L<line>: <tag> <what>. <replacement>.` The tags are `delete` (dead or speculative code), `stdlib` (name the stdlib feature), `native` (the platform already does this), `yagni` (one implementation, unused config, one-caller layer) and `shrink` (show the shorter form). A single smoke test is not bloat. Hand-rolled code where an existing repo utility, library or tool does the job is a finding (`stdlib`, `native` or `shrink`; name the replacement).
 5. **Reuse and efficiency.** Duplicates of an existing helper (name it), redundant I/O, N+1 queries, recomputation in loops, and fixes at the wrong layer. Label Fowler smells as judgement calls ("possible Feature Envy"). The smells are Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Message Chains, Middle Man and Refused Bequest. Documented repo standards override them.
 
-Severity order: security and correctness, then requirements, then over-engineering and reuse. Never trade a correctness or security fix for a shorter diff. Each finding names its severity, location, evidence, impact and the smallest viable fix.
+Severity order: security and correctness, then requirements, then over-engineering and reuse. Never trade a correctness or security fix for a shorter diff.
+
+Each correctness, security or requirements finding stands on its own: severity, location, the expected and the observed behaviour, the consequence, and the smallest viable fix; a behaviour defect also names the caller and input that trigger it. Say how it was established: reproduced (the command and its result) or from source only. State a confirmed defect flatly and keep an optional improvement a suggestion. Over-engineering findings keep their one-line form; reuse findings name severity, location, evidence, impact and fix.
 
 ## Result
 Return `review` (in the response, with no report file unless asked):
@@ -51,5 +59,7 @@ Return `review` (in the response, with no report file unless asked):
 - `verification`: the checks run and their real results. For anything not run, give the command and the required outcome.
 - `positive_evidence`: important behaviors confirmed correct, including the classification evidence for pre-existing failures.
 - `net`: `-<N> lines possible`, or `lean already`. Say `lean already` only after reading the diff. For trivial diffs such as type-only changes, say `lean already`.
+
+Before returning, check the review against `GOALS.md` in this folder, when it is there.
 
 Be concise. Don't restate rules, and don't survey options you won't pursue.

@@ -40,5 +40,8 @@ Return `implementation` containing:
 - `commits`: commit identifiers when commits were requested.
 - `concerns`: blockers, residual risk, and unverified surfaces.
 
+Before returning, check the result against `GOALS.md` in this folder, when it
+is there.
+
 Source changes are the primary deliverable. Do not create planning or progress
 files unless the caller asks for them.
