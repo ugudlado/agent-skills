@@ -48,5 +48,8 @@ Return `qa` containing:
 - `blocked`: what is missing (host, tool, secret) and the exact unblock action, when
   the check could not run.
 
+Before returning, check the result against `GOALS.md` in this folder, when it is
+there.
+
 When invoked directly, present the result in the response; save screenshots and files
 only where the caller asks.
