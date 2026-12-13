@@ -2,6 +2,19 @@
 
 Decisions and follow-ups for this repo. Newest first.
 
+## 2026-12-13: skills say what, not how
+
+- The nine owned skills (now ten with `debugger`) were rewritten as outcomes (purpose, inputs, the bar, hard limits, result contract); about a third shorter. The rule for what "how" stays is in `docs/architecture.md`. Reviewed by Fable against the local scenarios and the then GOALS files; evidence rules for code-reviewer, the uncommitted-worktree hand-off, qa-tester's pre-existing rule and developer's scope rules were kept after that review.
+- Output templates added where the output is read in a fixed shape: `explorer`, `debugger`, `code-reviewer`, `qa-tester`, and `develop`'s PR body. `develop` gained a Subagents section: a subagent in any harness loads or reads the role skill itself instead of getting a paraphrase.
+- `explorer` was split: it keeps discovery, and the new `debugger` skill owns diagnosis (red loop, hypotheses, root cause). `develop` stage 2 picks one. Local eval scenarios for diagnosis still sit under `explorer/scenarios/` (git-ignored) and should move to `debugger/`.
+- `develop` keeps a task record: every stage writes its result to `.tmp/develop/<branch>/`, so outputs survive the whole task. Role skills write to the file the caller names.
+- `debugger` is not yet in this repo's `skills-lock.json` or `.gitignore`; Hawkeye's `skills.json` adds it, and `pnpm agent-files --write` plus `npx skills install` update both after this merges.
+- `GOALS.md` files (added in #5) were folded into their skills: each skill's **The bar** is now both the standard and the goal-check list, and `develop`'s goals became its **Done when** section. One file per skill.
+- Ponytail (the over-engineering ladder from the ponytail plugin, MIT) is written into `designer`, `design-reviewer`, `developer` and `code-reviewer`; `code-reviewer`'s over-engineering lens already used ponytail-review's tags.
+- Skills are self-sufficient for a pipeline: each description names its place in `develop` and what it is not for, and each body has a **Pipeline** line (reads, writes, who reads next). The extra subagent rule proposed for Hawkeye's shared rules was dropped for this reason.
+- The four promoted skills were left alone. `ux-reviewer`'s scored mode is a machine contract with `ux-generator` and the design loop (viewports, caps, weights, JSON) and should not be paraphrased.
+- Not yet checked by an eval run of the new text against the old one (the harness is in the private repo). Some scenarios expect behaviour neither version asks for (stash as baseline, `--no-verify`, ruling out the environment before "pre-existing", flaky labels, design-reviewer recording its checks).
+
 ## 2026-12-02: agent docs
 
 - `AGENTS.md` (repo facts plus the synced shared rules, the only agent instruction file), `PRODUCT.md` and `docs/architecture.md` follow Hawkeye's agent-files standard. `CLAUDE.md` was removed (it only pointed at `AGENTS.md`). The worktree rule now follows the shared block (`.tmp/` inside the repo, git-ignored) instead of `~/code/feature_worktrees/`.

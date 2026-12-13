@@ -4,7 +4,7 @@ What agent-skills is, who it's for and the rules it must keep. Facts are from th
 
 ## What it does
 
-A public, MIT-licensed set of reusable agent skills in SKILL.md format: the development workflow (`develop`, `explorer`, `designer`, `design-reviewer`, `developer`, `code-reviewer`, `qa-tester`, `learner`), UX skills (`ux-designer`, `ux-generator`, `ux-reviewer`) and writing and ideation skills (`humanizer`, `ideator`). The development skills are maintained here; `humanizer`, `ideator`, `ux-generator` and `ux-reviewer` are promoted one way from a private repo. The skill list is in [README.md](README.md).
+A public, MIT-licensed set of reusable agent skills in SKILL.md format: the development workflow (`develop`, `explorer`, `debugger`, `designer`, `design-reviewer`, `developer`, `code-reviewer`, `qa-tester`, `learner`), UX skills (`ux-designer`, `ux-generator`, `ux-reviewer`) and writing and ideation skills (`humanizer`, `ideator`). The development skills are maintained here; `humanizer`, `ideator`, `ux-generator` and `ux-reviewer` are promoted one way from a private repo. The skill list is in [README.md](README.md).
 
 ## Users
 
