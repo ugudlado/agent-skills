@@ -28,7 +28,7 @@ Two repos hold skills. Edit a skill in its source of truth, or the next promotio
 
 | Skills | Source of truth |
 |---|---|
-| `code-reviewer`, `design-reviewer`, `designer`, `develop`, `developer`, `explorer`, `learner`, `qa-tester`, `ux-designer` | This repo. Edit here. The private repo's `promote.sh` refuses to promote these. |
+| `code-reviewer`, `debugger`, `design-reviewer`, `designer`, `develop`, `developer`, `explorer`, `learner`, `qa-tester`, `ux-designer` | This repo. Edit here. The private repo's `promote.sh` refuses to promote these. |
 | `humanizer`, `ideator`, `ux-generator`, `ux-reviewer` | The private `ugudlado/skills` repo (`roles/<slug>`). It is promoted one way into this repo with `scripts/promote.sh <this-repo> roles/<slug>`. An edit made only here is lost on the next promotion; make it in the private repo too. |
 
 `promote.sh` strips `runs/`, `scenarios/`, `evals/`, `tests/`, `*.jsonl`, `*.log` and files listed in a skill's `.private`, refuses executables and `scripts/` folders, and fails on personal or secret patterns (tailnet hosts, home paths, tokens, personal email domains).
