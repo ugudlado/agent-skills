@@ -34,16 +34,17 @@ and docs, no new dependency): skip stages 3 and 4, and stage 5's subagents.
    are a required fix unless the reason is recorded.
 7. **Goal check.** See below.
 8. **Ship.** Re-run final verification, commit, push, and open the PR with
-   `gh pr create --body-file pr-body.md`. Attach screenshots with `--attach`,
-   never commit them; if they are missing or can't be attached, open a draft
-   that says why. Never merge.
+   `gh pr create --body-file <task folder>/pr-body.md`. Attach screenshots
+   with `--attach`, never commit them; if they are missing or can't be
+   attached, open a draft that says why. Never merge.
 9. **Learn.** `learner`, only when a stage looped, a reviewer found a real
    defect or a human corrected the work.
 
 ## Goal check
 
-A fresh reviewer gets the task folder, base ref and worktree. For a small
-change, or with no subagent available, run the check yourself and say so.
+A fresh reviewer gets the task folder, base ref and worktree, and reads this
+section and "Done when". For a small change, or with no subagent available,
+run the check yourself and say so in the PR body.
 
 With tools, and trusting no summary, check that every "Done when" line below
 holds and that each stage that ran left its result file in the task folder.
@@ -51,10 +52,10 @@ Don't repeat the reviews: the role skills' own bars are not re-checked. A line
 that does not apply is `n/a` with the reason. Write only the goal-check result
 file and answer `pass`, or `retry` with what failed.
 
-On `retry`: fix; give a code change one more review round (beyond stage 6's
-three); re-run a failed review or QA once, and QA if the fix changes what is
-visible; check again. At most 3 attempts. What still fails goes under open
-issues and the PR opens as a draft.
+On each `retry`: fix; give a code change one more review round (beyond stage
+6's three); re-run a failed review or QA once, and QA if the fix changes what
+is visible; check again. At most 3 attempts in total. What
+still fails goes under open issues and the PR opens as a draft.
 
 ## Done when
 
@@ -69,8 +70,8 @@ issues and the PR opens as a draft.
   review.
 - Every review finding is fixed and re-checked, or listed under open issues
   with a reason.
-- The commit holds only what the criteria need: no unrelated edits, debug code
-  or scratch files.
+- The diff Ship will commit holds only what the criteria need: no unrelated
+  edits, debug code or scratch files.
 
 ## Task record
 
@@ -84,12 +85,12 @@ prints, not to `.gitignore`. Commit nothing from it; redact secrets.
 
 | File | Written by |
 |---|---|
-| `criteria.md` | stage 1: criteria, base ref, stage reached; updated as evidence comes in |
+| `criteria.md` | stage 1: criteria, base ref, stage reached, open issues; updated as evidence comes in |
 | `discovery.md` or `diagnosis.md` | `explorer` or `debugger` |
 | `ux.md` | `ux-designer` |
 | `design.md`, `tasks.md`, `decisions.md` | `designer` |
 | `plan-review-<n>.md` | `design-reviewer`, round n |
-| `impl-<task>.md` | `developer`, per task |
+| `impl-<task>.md` | `developer`, per task (`impl-1.md` with no task list) |
 | `review-<n>.md` | `code-reviewer`, round n |
 | `qa-run-<n>/` | `qa-tester`, run n (result and screenshots) |
 | `goal-check-<n>.md` | goal check, attempt n |
@@ -130,14 +131,13 @@ criteria and open issues):
 | 1 | <criterion> | `<command>` → <result>, or screenshot 1 |
 
 ## Screenshots
-1. <caption>: ![before](./qa-run-<n>/before-<slug>.png) ![after](./qa-run-<n>/after-<slug>.png)
-   (from the latest run)
+1. <caption>: ![before](./qa-run-<latest n>/before-<slug>.png) ![after](./qa-run-<latest n>/after-<slug>.png)
    (or: not captured, <reason>)
 
 ## Reviews
 Plan review <verdict>, <n> rounds (or: skipped, small change). Code review
 <verdict>, <n> rounds. QA <verdict> (or: not run, <reason>). Goal check
-<verdict>, <n> attempts.
+<verdict>, <n> attempts, run by <a fresh reviewer | the main agent, reason>.
 
 ## Open issues
 - <finding or check>: <reason> (or: none)
