@@ -2,6 +2,13 @@
 
 Decisions and follow-ups for this repo. Newest first.
 
+## 2026-12-22: development skills trimmed
+
+- The ten owned skills were tightened for faster reading: bar items lead with a bold label, one topic each; field lists that repeated a template are gone; Pipeline lines and descriptions are shorter. Rules, templates and round limits were meant to stay the same.
+- `develop`: the small-change shortcut comes first, the goal check has its own section, and `qa-tester` now runs in parallel with `code-reviewer` (re-run if a later fix changes what is visible).
+- `develop`'s goal check was narrowed (owner's decision): it checks **Done when** and that each stage's result file exists, not every role skill's bar, and the main agent runs it for a small change. Trade-off: a rule the reviewers miss is less likely to be caught, and small changes lose the independent final check.
+- The four promoted skills were left alone. No eval run compares the new text with the old.
+
 ## 2026-12-13: skills say what, not how
 
 - The nine owned skills (now ten with `debugger`) were rewritten as outcomes (purpose, inputs, the bar, hard limits, result contract); about a third shorter. The rule for what "how" stays is in `docs/architecture.md`. Reviewed by Fable against the local scenarios and the then GOALS files; evidence rules for code-reviewer, the uncommitted-worktree hand-off, qa-tester's pre-existing rule and developer's scope rules were kept after that review.
