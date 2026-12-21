@@ -1,99 +1,65 @@
 ---
 name: develop
-description: "Take a software change from request or ticket to a reviewed pull request with evidence for every acceptance criterion, by running the role skills as a pipeline (explorer or debugger, ux-designer, designer, design-reviewer, developer, code-reviewer, qa-tester, learner) with a goal check before shipping. Use for any feature, bug fix or refactor that should end in a PR. Not for coding one scoped task (use developer)."
+description: "Take a software change from request or ticket to a reviewed pull request with evidence for every acceptance criterion, by running the role skills as a pipeline. Use for any feature, bug fix or refactor that should end in a PR. Not for coding one scoped task (use developer)."
 ---
 
 # Develop
 
 Take one change to a reviewed PR with evidence for every acceptance criterion.
-Each stage runs a role skill; each role skill says what it reads, what it
-writes and the bar its result must meet. This skill says which runs when,
-where results live, and where to stop.
 
 ## Stages
 
-1. **Criteria.** The acceptance criteria, explicit or implied. One that is
-   unclear with no sensible default: ask one question if a human is present,
-   otherwise record the assumption.
-2. **Understand.** `explorer` for a feature or refactor; `debugger`, with the
-   minimal fix, for a bug.
+**Small change** (one file, about 20 changed lines or fewer including tests
+and docs, no new dependency): skip stages 3 and 4, and stage 5's subagents.
+
+"Fresh reviewer" below means a fresh-context subagent on the strongest model.
+
+1. **Criteria.** Write the acceptance criteria, explicit or implied. If one is
+   unclear with no sensible default, ask one question; with no human present,
+   record the assumption.
+2. **Understand.** `explorer` for a feature or refactor. `debugger`, asked for
+   the minimal fix, for a bug.
 3. **Plan.** `designer`, after `ux-designer` for a UI change. For a bug, the
    diagnosis and minimal fix are the plan: no `designer`.
-4. **Plan review.** `design-reviewer` in a fresh context on the strongest
-   model. At most 2 rounds.
+4. **Plan review.** `design-reviewer`, fresh reviewer, at most 2 rounds.
 5. **Implement.** `developer`, in plan order. Independent tasks may go to
-   cheaper subagents. Only Ship commits. Read every diff yourself: a report is
-   a claim.
-6. **Review.** `code-reviewer` in a fresh context on the strongest model, at
-   most 3 rounds; what's still open goes under open issues. A visible change
-   (screen, page, rendered email or chart, CLI output a person reads) also
-   gets `qa-tester` where a browser is available: every changed screen after,
-   and before for an existing one, from seeded or test data only. Missing
-   screenshots are a required fix unless the reason is recorded.
-7. **Goal check.** A fresh-context subagent on the strongest model checks,
-   with tools and trusting no summary, that "Done when" below and the bar and
-   Result contract of every role skill used hold; a line that does not apply
-   is `n/a` with the reason, not a failure. It gets the task folder, the base ref and the
-   worktree, and changes nothing but its own result file. It answers `pass`,
-   or `retry` with what failed. On `retry`, fix, give a code change one more
-   review round (beyond stage 6's three) and re-run a failed review or QA
-   once, then check again. At most 3 attempts; what still fails goes under
-   open issues and the PR opens as a draft. No subagent available: run it
-   yourself and say so.
-8. **Ship.** Final verification re-run, then commit, push and open the PR
-   from `pr-body.md` (`gh pr create --body-file`, screenshots attached with
-   `--attach` and never committed; if they can't be attached or weren't
-   captured, the PR is a draft that says why). Never merge.
+   cheaper subagents. Nothing is committed before Ship. Read every diff
+   yourself: a report is a claim.
+6. **Review.** `code-reviewer`, fresh reviewer, at most 3 rounds; what is
+   still open goes under open issues. For a visible change (screen, page,
+   rendered email or chart, CLI output a person reads), also run `qa-tester`
+   where a browser is available, in parallel with the review: every changed
+   screen after, and before for an existing one, from seeded or test data
+   only. Re-run it if a later fix changes what is visible. Missing screenshots
+   are a required fix unless the reason is recorded.
+7. **Goal check.** See below.
+8. **Ship.** Re-run final verification, commit, push, and open the PR with
+   `gh pr create --body-file <task folder>/pr-body.md`. Attach screenshots
+   with `--attach`, never commit them; if they are missing or can't be
+   attached, open a draft that says why. Never merge.
 9. **Learn.** `learner`, only when a stage looped, a reviewer found a real
    defect or a human corrected the work.
 
-Small change (one file, about 20 changed lines or fewer, tests and docs
-included): skip stages 3 and 4 and stage 5's subagents. A new dependency is
-never a small change.
+## Goal check
 
-## Task record
+A fresh reviewer gets the task folder, base ref and worktree, and reads this
+section and "Done when". For a small change, or with no subagent available,
+run the check yourself and say so in the PR body.
 
-Every stage writes its result to the task folder, `.tmp/develop/<branch>/` at
-the root of the worktree holding the change (`/` in the branch name becomes
-`-`; the repo's `AGENTS.md` may name another place). The whole task reads it,
-after context is compacted, from a subagent or in another harness; resuming
-starts by reading it. Before the first write, check git ignores it (`git
-check-ignore -q .tmp/develop`); if not, add `.tmp/` to the file `git rev-parse
---git-path info/exclude` prints, never to `.gitignore` as part of the change.
-Nothing in it is committed; secrets are redacted.
+With tools, and trusting no summary, check that every "Done when" line below
+holds and that each stage that ran left its result file in the task folder.
+Don't repeat the reviews: the role skills' own bars are not re-checked. A line
+that does not apply is `n/a` with the reason. Write only the goal-check result
+file and answer `pass`, or `retry` with what failed.
 
-| File | Written by |
-|---|---|
-| `criteria.md` | stage 1: criteria, base ref, stage reached; updated as evidence comes in |
-| `discovery.md` or `diagnosis.md` | `explorer` or `debugger` |
-| `ux.md` | `ux-designer` |
-| `design.md`, `tasks.md`, `decisions.md` | `designer` |
-| `plan-review-<n>.md` | `design-reviewer`, round n |
-| `impl-<task>.md` | `developer`, per task |
-| `review-<n>.md` | `code-reviewer`, round n |
-| `qa-run-<n>/` | `qa-tester`, run n (result and screenshots) |
-| `goal-check-<n>.md` | goal check, attempt n |
-| `pr-body.md` | Ship |
-| `learning.md` | `learner` |
-
-Each stage is told the files to read and the one to write, and returns that
-path with a one-line status. Read the file, not just the status.
-
-## Subagents
-
-A stage run in a subagent, in any harness, runs its role skill itself, never a
-paraphrase: the subagent loads it by name, or first reads its `SKILL.md` (the
-folder beside this one, or the repo's installed copy under `.agents/skills/`
-or `.claude/skills/`; in a new worktree, restore them from `skills-lock.json`).
-One that cannot read files gets the SKILL.md pasted in. The brief carries only
-the inputs and the task-record files to read and write. A subagent that
-cannot write returns its result and you save it unchanged. A result not in
-the skill's template is sent back once; then run the stage yourself.
+On each `retry`: fix; give a code change one more review round (beyond stage
+6's three); re-run a failed review or QA once, and QA if the fix changes what
+is visible; check again. At most 3 attempts in total. What
+still fails goes under open issues and the PR opens as a draft.
 
 ## Done when
 
-- The change breaks no rule of the repo's instructions (`AGENTS.md` or
-  equivalent).
+- The change breaks no rule in the repo's `AGENTS.md` or equivalent.
 - Every criterion has evidence from this run: a command with its real output,
   or a screenshot. "Should pass" is not evidence.
 - A test added for changed behaviour fails without the change (spot-check one
@@ -103,16 +69,52 @@ the skill's template is sent back once; then run the stage yourself.
 - The change had a code review and, above the small-change limit, a plan
   review.
 - Every review finding is fixed and re-checked, or listed under open issues
-  with a reason. None dropped silently.
-- What Ship commits holds only what the criteria need: no unrelated edits,
-  debug code or scratch files.
+  with a reason.
+- The diff Ship will commit holds only what the criteria need: no unrelated
+  edits, debug code or scratch files.
+
+## Task record
+
+Every stage writes its result to `.tmp/develop/<branch>/` at the root of the
+worktree holding the change (`/` in the branch name becomes `-`; the repo's
+`AGENTS.md` may name another place). To resume, read it first.
+
+Before the first write, run `git check-ignore -q .tmp/develop`. If it is not
+ignored, add `.tmp/` to the file `git rev-parse --git-path info/exclude`
+prints, not to `.gitignore`. Commit nothing from it; redact secrets.
+
+| File | Written by |
+|---|---|
+| `criteria.md` | stage 1: criteria, base ref, stage reached, open issues; updated as evidence comes in |
+| `discovery.md` or `diagnosis.md` | `explorer` or `debugger` |
+| `ux.md` | `ux-designer` |
+| `design.md`, `tasks.md`, `decisions.md` | `designer` |
+| `plan-review-<n>.md` | `design-reviewer`, round n |
+| `impl-<task>.md` | `developer`, per task (`impl-1.md` with no task list) |
+| `review-<n>.md` | `code-reviewer`, round n |
+| `qa-run-<n>/` | `qa-tester`, run n (result and screenshots) |
+| `goal-check-<n>.md` | goal check, attempt n |
+| `pr-body.md` | Ship |
+| `learning.md` | `learner` |
+
+## Subagents
+
+- The brief holds only the role skill's name, its inputs, the task-record
+  files to read and the one to write. Never paraphrase the skill.
+- The subagent loads the skill by name or reads its `SKILL.md`: the folder
+  beside this one, or `.agents/skills/` or `.claude/skills/` in the repo
+  (in a new worktree, restore them from `skills-lock.json`). If it can't read
+  files, paste the `SKILL.md` in.
+- It returns the file path and a one-line status. Read the file, not just the
+  status. If it can't write, save what it returns unchanged.
+- Send a result that misses the skill's Result format back once; then run the
+  stage yourself.
 
 ## Policy
 
 The repo's `AGENTS.md` or the caller decides commit, push and PR permissions,
 where proof is stored, extra gates and where Learn proposals go. When policy
-forbids a step, stop before it and report. The human gate is PR review and
-merge.
+forbids a step, stop before it and report.
 
 ## Result
 
@@ -129,13 +131,13 @@ criteria and open issues):
 | 1 | <criterion> | `<command>` → <result>, or screenshot 1 |
 
 ## Screenshots
-1. <caption>: ![before](./qa-run-1/before-<slug>.png) ![after](./qa-run-1/after-<slug>.png)
+1. <caption>: ![before](./qa-run-<latest n>/before-<slug>.png) ![after](./qa-run-<latest n>/after-<slug>.png)
    (or: not captured, <reason>)
 
 ## Reviews
 Plan review <verdict>, <n> rounds (or: skipped, small change). Code review
 <verdict>, <n> rounds. QA <verdict> (or: not run, <reason>). Goal check
-<verdict>, <n> attempts.
+<verdict>, <n> attempts, run by <a fresh reviewer | the main agent, reason>.
 
 ## Open issues
 - <finding or check>: <reason> (or: none)
