@@ -2,6 +2,12 @@
 
 Decisions and follow-ups for this repo. Newest first.
 
+## 2026-12-23: develop keeps going
+
+- `develop` now says to run all stages without pausing between them, and to stop early only for stage 1's question, when Policy forbids a step, or when everything left needs a person. Runs were stopping after a stage to ask whether to start the next.
+- It also caps routine testing: the tests for what changed while implementing, the repo's checks once on the final diff. Hard-to-reproduce bugs and risky changes are exempt. Adapted from <https://claude.dev/blog/getting-the-most-out-of-opus-5-6/>; current models already check their own work more.
+- Not checked by an eval run.
+
 ## 2026-12-22: development skills trimmed
 
 - The ten owned skills were tightened for faster reading: bar items lead with a bold label, one topic each; field lists that repeated a template are gone; Pipeline lines and descriptions are shorter. Rules, templates and round limits were meant to stay the same.
