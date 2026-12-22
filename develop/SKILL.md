@@ -14,6 +14,18 @@ and docs, no new dependency): skip stages 3 and 4, and stage 5's subagents.
 
 "Fresh reviewer" below means a fresh-context subagent on the strongest model.
 
+**Keep going.** Run the stages in order to the end without pausing between
+them to ask or report. Stop early only for stage 1's question, when **Policy**
+forbids the next step, or when everything left needs a person; then ask for it
+all at once.
+
+**Testing.** While implementing, run the tests for what you changed, once
+after each task. Run the repo's checks, full test suite included, once on the
+final diff, before the goal check. Re-run passing checks only when the diff
+has changed since. For a bug that is hard to reproduce, or a risky change such
+as a migration, check as much as it needs. The evidence "Done when" asks for
+is always required.
+
 1. **Criteria.** Write the acceptance criteria, explicit or implied. If one is
    unclear with no sensible default, ask one question; with no human present,
    record the assumption.
@@ -33,7 +45,8 @@ and docs, no new dependency): skip stages 3 and 4, and stage 5's subagents.
    only. Re-run it if a later fix changes what is visible. Missing screenshots
    are a required fix unless the reason is recorded.
 7. **Goal check.** See below.
-8. **Ship.** Re-run final verification, commit, push, and open the PR with
+8. **Ship.** Re-run the repo's checks if the diff changed since you last
+   ran them, then commit, push, and open the PR with
    `gh pr create --body-file <task folder>/pr-body.md`. Attach screenshots
    with `--attach`, never commit them; if they are missing or can't be
    attached, open a draft that says why. Never merge.
