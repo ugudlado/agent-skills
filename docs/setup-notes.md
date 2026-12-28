@@ -2,6 +2,13 @@
 
 Decisions and follow-ups for this repo. Newest first.
 
+## 2026-12-29: make every mistake once, and clips
+
+- `code-reviewer` tags a copyable defect `pattern` (round 1, with the search shown) and names a guard the repo's checks run; `developer` fixes the listed copies (about 10 files at most) and adds the guard, failing before and passing after; `learner` says whether a proposal is a repo guard, a repo `AGENTS.md` line or a role-skill edit.
+- `qa-tester` records a clip of the walk-through for a visible change, one per role in flow order; a part it can't record is named and screenshots stand in. `develop` attaches clips to the PR with `--attach`, like screenshots.
+- Why at the skill level: a rule kept in one repo doesn't reach the others; the guards themselves still live in each repo, where its checks run.
+- Not checked by an eval run. Not seen live either: attaching a video with `gh pr create --attach` is from `gh`'s own help text, not a test PR.
+
 ## 2026-12-23: develop keeps going
 
 - `develop` now says to run all stages without pausing between them, and to stop early only for stage 1's question, when Policy forbids a step, or when everything left needs a person. Runs were stopping after a stage to ask whether to start the next.

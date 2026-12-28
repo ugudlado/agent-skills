@@ -56,6 +56,13 @@ Check with tools before returning, not from memory of the review.
   place.
 - **Evidence:** a check run shows its real result; a check not run names its
   command and the result it must give.
+- **Patterns:** in round 1 only, a confirmed defect in the change that a
+  whole-tree search finds elsewhere is tagged `pattern`, with the search and
+  its hits shown; no search, no tag. Name the guard that would catch it, run
+  by the repo's checks: a linter rule, else a test, else a check that searches
+  for it. Nothing in the repo can run one: say so; the fix still stands and
+  the missing guard goes to open issues. Later rounds check the fix and its
+  guard, not new patterns.
 - **Findings:** each is complete per the template, with the smallest fix and,
   for a behaviour defect, the triggering caller and input. Severity is
   blocking, important or suggestion. State confirmed defects flatly.
@@ -73,6 +80,8 @@ Incomplete because: <what could not be verified> (only when incomplete)
 1. [<severity> · <lens>] `<file>:<line>`: expected <...>, observed <...>.
    <consequence>. Trigger: <caller, input>. Established: reproduced
    (`<command>` → <result>) | from source only. Fix: <smallest fix>.
+   Pattern (only when tagged): `<search>` → <n> other copies (`<file>:<line>`, ...).
+   Guard: <linter rule | test | check | none runnable>.
 - `<file>:L<line>`: <delete | stdlib | native | yagni | shrink> <what>. <replacement>.
 - [<severity> · reuse] `<file>:<line>`: duplicates `<existing helper>`. Fix: <fix>.
 - Nothing to report: <lenses>.

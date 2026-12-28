@@ -32,6 +32,14 @@ Check with tools (the diff, a re-run) before returning, not from memory.
   source (a literal, a worked example, the spec). Non-trivial logic always
   leaves at least one runnable check (a smoke test or assert-based
   self-check).
+- **Patterns:** a finding tagged `pattern` is fixed where found and in the
+  copies the review lists, up to about 10 files, within the limits the caller
+  gives; the rest go to `concerns` as a follow-up. Add the guard the finding
+  names, if any, or a stronger one, to the repo's checks, and show it failing
+  on the old code and passing on the final change, with leftover copies as its
+  named exceptions. The guard is the test for the copies, not for the fix
+  where found; a copy that needs more than the same edit goes to `concerns`.
+  No new linter or tool unasked.
 - **Limits:** tasks go in dependency order. Report a needed file outside the
   limits in `concerns`; don't edit it.
 - **Verification:** every supplied command passes on the final change, or its

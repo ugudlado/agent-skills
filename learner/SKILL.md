@@ -18,6 +18,9 @@ decisions). Writes `learning` to the file the caller names, else the response.
   that caused it.
 - Corrections are narrow. A rule is proposed only if it changes behaviour and
   can be checked.
+- A copyable defect is proposed as a guard in the repo (a linter rule, test
+  or check) before a prose rule. A lesson about how agents work in any repo
+  is proposed as an edit to the role skill, not to the repo's `AGENTS.md`.
 - A reusable correction becomes a fresh scenario with observable expected
   behaviours that don't give away the answer.
 - Nothing duplicates a rule or scenario the caller supplied.
@@ -25,7 +28,8 @@ decisions). Writes `learning` to the file the caller names, else the response.
 ## Result
 
 - `observations`: evidence-backed successes and failure modes.
-- `recommendations`: concrete process or instruction changes.
+- `recommendations`: concrete process or instruction changes, each naming
+  where it goes: a guard in the repo, the repo's `AGENTS.md`, or a role skill.
 - `scenario_proposals`: capability, situation, expected behaviours.
 - `followups`: issues needing product or infrastructure work, not a prompt
   rule.
