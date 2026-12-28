@@ -11,6 +11,7 @@ Take one change to a reviewed PR with evidence for every acceptance criterion.
 
 **Small change** (one file, about 20 changed lines or fewer including tests
 and docs, no new dependency): skip stages 3 and 4, and stage 5's subagents.
+A `pattern` fix and its guard (see stage 6) do not count toward the limit.
 
 "Fresh reviewer" below means a fresh-context subagent on the strongest model.
 
@@ -43,13 +44,16 @@ is always required.
    where a browser is available, in parallel with the review: every changed
    screen after, and before for an existing one, from seeded or test data
    only. Re-run it if a later fix changes what is visible. Missing screenshots
-   are a required fix unless the reason is recorded.
+   or clips are a required fix unless the reason is recorded. A finding
+   tagged `pattern` goes back to `developer` with the file it was found in,
+   the copies it lists and the guard's file as that fix's file limits.
 7. **Goal check.** See below.
 8. **Ship.** Re-run the repo's checks if the diff changed since you last
    ran them, then commit, push, and open the PR with
    `gh pr create --body-file <task folder>/pr-body.md`. Attach screenshots
-   with `--attach`, never commit them; if they are missing or can't be
-   attached, open a draft that says why. Never merge.
+   and clips with `--attach`, clips in the order the body lists them; never
+   commit them. If screenshots are missing or can't be attached, or a clip
+   is missing with no recorded reason, open a draft that says why. Never merge.
 9. **Learn.** `learner`, only when a stage looped, a reviewer found a real
    defect or a human corrected the work.
 
@@ -75,16 +79,20 @@ still fails goes under open issues and the PR opens as a draft.
 - The change breaks no rule in the repo's `AGENTS.md` or equivalent.
 - Every criterion has evidence from this run: a command with its real output,
   or a screenshot. "Should pass" is not evidence.
-- A test added for changed behaviour fails without the change (spot-check one
-  in a throwaway worktree at base with only the test copied in).
+- A visible change has a clip of its walk-through per role, or the reason one
+  couldn't be recorded.
+- A test added for changed behaviour, or a `pattern` guard, fails without the
+  change (spot-check one in a throwaway worktree at base with only the test
+  copied in).
 - The repo's checks ran on the final diff: green, or each failure shown
   pre-existing with evidence.
 - The change had a code review and, above the small-change limit, a plan
   review.
 - Every review finding is fixed and re-checked, or listed under open issues
   with a reason.
-- The diff Ship will commit holds only what the criteria need: no unrelated
-  edits, debug code or scratch files.
+- The diff Ship will commit holds only what the criteria need, plus the
+  fixes and guard for a `pattern` finding: no unrelated edits, debug code or
+  scratch files.
 
 ## Task record
 
@@ -105,7 +113,7 @@ prints, not to `.gitignore`. Commit nothing from it; redact secrets.
 | `plan-review-<n>.md` | `design-reviewer`, round n |
 | `impl-<task>.md` | `developer`, per task (`impl-1.md` with no task list) |
 | `review-<n>.md` | `code-reviewer`, round n |
-| `qa-run-<n>/` | `qa-tester`, run n (result and screenshots) |
+| `qa-run-<n>/` | `qa-tester`, run n (result, screenshots and clips) |
 | `goal-check-<n>.md` | goal check, attempt n |
 | `pr-body.md` | Ship |
 | `learning.md` | `learner` |
@@ -143,9 +151,12 @@ criteria and open issues):
 |---|---|---|
 | 1 | <criterion> | `<command>` → <result>, or screenshot 1 |
 
-## Screenshots
+## Screenshots and clips
 1. <caption>: ![before](./qa-run-<latest n>/before-<slug>.png) ![after](./qa-run-<latest n>/after-<slug>.png)
    (or: not captured, <reason>)
+
+Clips, attached below in this order:
+1. <role or flow>: <what it shows> (or: not recorded, <reason>)
 
 ## Reviews
 Plan review <verdict>, <n> rounds (or: skipped, small change). Code review
