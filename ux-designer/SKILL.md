@@ -16,6 +16,9 @@ and returns the direction. Prototype files only when asked. Next: `designer`.
 
 - The primary flow and information hierarchy are settled before visual polish.
 - Empty, loading, error, success and destructive-action states are covered.
+- Where more than one kind of person uses the product, each screen names who it
+  is for and how they are known (signed in, or only holding the device); ask
+  before designing a "profile" or "account" with no person named.
 - Essential information works by keyboard and without hover.
 - Controls are disclosed progressively, not all shown at once.
 - Existing components and UI libraries are reused; anything custom has a
