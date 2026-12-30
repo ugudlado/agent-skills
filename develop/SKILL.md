@@ -20,6 +20,11 @@ them to ask or report. Stop early only for stage 1's question, when **Policy**
 forbids the next step, or when everything left needs a person; then ask for it
 all at once.
 
+**Changes mid-run.** A user correction or driver amendment that changes
+behaviour rewrites the affected criteria before implementation continues. Don't
+adopt a review's optional follow-up without naming the helper it uses and the
+criterion it serves.
+
 **Testing.** While implementing, run the tests for what you changed, once
 after each task. Run the repo's checks, full test suite included, once on the
 final diff, before the goal check. Re-run passing checks only when the diff

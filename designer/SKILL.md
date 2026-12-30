@@ -30,6 +30,9 @@ Next: `design-reviewer`.
   cited; if web search is unavailable, say so.
 - **Repo claims:** every claim about files, callers, schemas and test tooling
   is verified in the repository.
+- **Renames and removals:** for a renamed or removed selector, id, route or
+  screen, search the whole tree, tools and tests included, and put every hit
+  in a task.
 - **Behaviour claims:** a claim about how a runtime or library treats an
   input, when a criterion depends on it, is shown with a command run here and
   its output, or marked unverified.

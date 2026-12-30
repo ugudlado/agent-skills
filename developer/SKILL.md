@@ -27,6 +27,9 @@ Check with tools (the diff, a re-run) before returning, not from memory.
   accessibility, anything the brief asks for.
 - **Callers:** shared behaviour changes only with every caller accounted for,
   at the narrowest correct boundary.
+- **Removed checks:** removing a check, gate or confirmation lists every
+  action it stood in front of, on base, and what stands there now; an action
+  left open needs a criterion or a decision that names it.
 - **Tests:** when required, each changed behaviour has a test at a public seam
   that fails without the change, with expected values from an independent
   source (a literal, a worked example, the spec). Non-trivial logic always
